@@ -175,8 +175,8 @@ a {
 
 .scroll-animation {
   background: var(--color-ink);
-  height: 320vh;
-  height: 320svh;
+  height: 220vh;
+  height: 220svh;
   position: relative;
 }
 
@@ -1061,6 +1061,11 @@ a {
 }
 
 @media (max-width: $breakpoint-tablet) {
+  .scroll-animation {
+    height: 210vh;
+    height: 210svh;
+  }
+
   .hero__body {
     gap: var(--space-6);
     grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
@@ -1095,6 +1100,11 @@ a {
 }
 
 @media (max-width: $breakpoint-mobile) {
+  .scroll-animation {
+    height: 190vh;
+    height: 190svh;
+  }
+
   .site-header {
     gap: var(--space-2) var(--space-2);
     grid-template-columns: minmax(0, 1fr) auto;

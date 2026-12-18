@@ -31,7 +31,7 @@ function AboutSection() {
         <div className="about__layout">
           <figure className="about__visual" data-image-reveal>
             <img
-              src={`${import.meta.env.BASE_URL}assets/frames/ezgif-frame-097.jpg`}
+              src={`${import.meta.env.BASE_URL}assets/about-portrait.jpg`}
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -39,7 +39,7 @@ function AboutSection() {
             />
             <figcaption className="about__visual-caption">
               <span>VISUAL STUDY</span>
-              <span>FRAME 097 / 097</span>
+              <span>PORTRAIT / 01</span>
             </figcaption>
           </figure>
 

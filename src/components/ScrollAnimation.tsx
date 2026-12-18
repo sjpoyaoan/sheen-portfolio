@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAME_COUNT = 97;
+const FRAME_COUNT = 32;
 const frameCache = new Map<number, Promise<HTMLImageElement>>();
 
 function loadFrame(frameIndex: number) {
@@ -124,7 +124,7 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
     }
 
     function pumpFrameQueue() {
-      while (!disposed && activeLoads < 4 && frameQueue.length > 0) {
+      while (!disposed && activeLoads < 6 && frameQueue.length > 0) {
         const frameIndex = frameQueue.shift();
         if (
           frameIndex === undefined ||
@@ -154,7 +154,7 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
     }
 
     function queueNearbyFrames(centerFrame: number) {
-      frameQueue = Array.from({ length: 9 }, (_, offset) => centerFrame + offset - 4)
+      frameQueue = Array.from({ length: 13 }, (_, offset) => centerFrame + offset - 6)
         .filter(
           (frameIndex) =>
             frameIndex >= 0 &&
