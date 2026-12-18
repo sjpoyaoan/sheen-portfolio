@@ -31,7 +31,7 @@ function AboutSection() {
         <div className="about__layout">
           <figure className="about__visual" data-image-reveal>
             <img
-              src="/assets/frames/ezgif-frame-097.jpg"
+              src={`${import.meta.env.BASE_URL}assets/frames/ezgif-frame-097.jpg`}
               alt=""
               aria-hidden="true"
               loading="lazy"

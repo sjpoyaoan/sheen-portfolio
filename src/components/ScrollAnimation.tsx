@@ -14,7 +14,7 @@ function loadFrame(frameIndex: number) {
   const frameNumber = String(frameIndex + 1).padStart(3, "0");
   const image = new Image();
   image.decoding = "async";
-  image.src = `/assets/frames/ezgif-frame-${frameNumber}.jpg`;
+  image.src = `${import.meta.env.BASE_URL}assets/frames/ezgif-frame-${frameNumber}.jpg`;
 
   const decodedFrame = image.decode().then(
     () => image,
@@ -275,7 +275,7 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
       <div className="scroll-animation__stage" id="work" ref={stageRef}>
         <img
           className="scroll-animation__poster"
-          src="/assets/frames/ezgif-frame-001.jpg"
+          src={`${import.meta.env.BASE_URL}assets/frames/ezgif-frame-001.jpg`}
           alt=""
           aria-hidden="true"
           decoding="async"
