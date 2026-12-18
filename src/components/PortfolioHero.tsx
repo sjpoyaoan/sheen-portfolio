@@ -25,7 +25,7 @@ function PortfolioHero() {
         </div>
 
         <aside className="hero__profile" aria-label="About Sheen">
-          <span className="hero__profile-index">01 / PROFILE</span>
+          <span className="hero__profile-index">PROFILE</span>
           <p className="hero__summary">
             An aspiring full-stack developer exploring the intersection of
             design, technology and problem-solving.

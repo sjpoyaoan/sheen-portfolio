@@ -28,7 +28,7 @@ function ProjectsSection() {
           <div>
             <p className="eyebrow projects__eyebrow">
               <span className="projects__marker" aria-hidden="true" />
-              04 / Selected projects
+              Selected projects
             </p>
             <h2 className="projects__title" id="projects-title">
               Built for

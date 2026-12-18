@@ -37,10 +37,6 @@ function AboutSection() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="about__visual-caption">
-              <span>VISUAL STUDY</span>
-              <span>PORTRAIT / 01</span>
-            </figcaption>
           </figure>
 
           <div className="about__content" data-reveal>
@@ -60,22 +56,10 @@ function AboutSection() {
                 Development interests
               </p>
               <ul>
-                <li>
-                  <span>01</span>
-                  Frontend development
-                </li>
-                <li>
-                  <span>02</span>
-                  Backend development
-                </li>
-                <li>
-                  <span>03</span>
-                  Database management
-                </li>
-                <li>
-                  <span>04</span>
-                  Software engineering
-                </li>
+                <li>Frontend development</li>
+                <li>Backend development</li>
+                <li>Database management</li>
+                <li>Software engineering</li>
               </ul>
             </div>
 

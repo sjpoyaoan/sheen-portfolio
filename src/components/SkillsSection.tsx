@@ -87,7 +87,7 @@ function SkillsSection() {
           <div>
             <p className="eyebrow skills__eyebrow">
               <span className="skills__marker" aria-hidden="true" />
-              03 / Tech stack
+              Tech stack
             </p>
             <h2 className="skills__title" id="skills-title">
               Tools in use.
@@ -129,7 +129,7 @@ function SkillsSection() {
         </header>
 
         <div className="skills__grid">
-          {categories.map((category, index) => {
+          {categories.map((category) => {
             const CategoryIcon = category.icon;
 
             return (
@@ -139,9 +139,6 @@ function SkillsSection() {
                 key={category.title}
               >
                 <div className="skills-card__topline">
-                  <span className="skills-card__index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <CategoryIcon
                     aria-hidden="true"
                     className="skills-card__icon"
