@@ -177,6 +177,16 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
       if (frames[frameIndex]) requestRender();
     }
 
+    function getScrollDuration() {
+      const durationMultiplier = Number.parseFloat(
+        getComputedStyle(section).getPropertyValue("--hero-scroll-duration")
+      );
+      return (
+        stage.offsetHeight *
+        (Number.isFinite(durationMultiplier) ? durationMultiplier : 1.2)
+      );
+    }
+
     function drawPoster() {
       if (targetFrame === 0 && !lastDrawnFrame) requestRender();
     }
@@ -196,30 +206,51 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
     }
 
     resizeCanvas();
-    queueNearbyFrames(0);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      queueNearbyFrames(0);
+    }
 
     const motionAnimations = gsap.matchMedia(section);
     motionAnimations.add("(prefers-reduced-motion: no-preference)", () => {
       const progress = { frame: 0 };
       const entranceTargets = document.querySelectorAll<HTMLElement>(
-        ".site-header__brand, .site-header__nav, .site-header__cta, .hero__topline, .hero__headline-block, .hero__profile, .hero__bottomline"
+        ".site-header__brand, .site-header__nav, .site-header__cta, .hero__topline, .hero__profile, .hero__bottomline"
+      );
+      const titleLines = section.querySelectorAll<HTMLElement>(
+        ".hero__title-line"
       );
 
-      gsap.to(progress, {
-        frame: FRAME_COUNT - 1,
-        ease: "none",
-        onUpdate: () => setTargetFrame(Math.round(progress.frame)),
+      const headline = section.querySelector<HTMLElement>(
+        ".hero__headline-block"
+      );
+      const heroTimeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "bottom bottom",
-          scrub: 0.25,
+          end: () => `+=${getScrollDuration()}`,
+          pin: section,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       });
+      heroTimeline.to(
+        progress,
+        {
+          frame: FRAME_COUNT - 1,
+          ease: "none",
+          onUpdate: () => setTargetFrame(Math.round(progress.frame)),
+        },
+        0
+      );
+      if (headline) {
+        heroTimeline.to(headline, { yPercent: -4, ease: "none" }, 0);
+      }
+
       gsap.fromTo(
         entranceTargets,
-        { opacity: 0, y: 18 },
+        { opacity: 0 },
         {
           opacity: 1,
           delay: 0.12,
@@ -228,22 +259,18 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
           stagger: 0.08,
         }
       );
-
-      const headline = section.querySelector<HTMLElement>(
-        ".hero__headline-block"
+      gsap.fromTo(
+        titleLines,
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          delay: 0.2,
+          duration: 0.78,
+          ease: "power3.out",
+          stagger: 0.09,
+        }
       );
-      if (headline) {
-        gsap.to(headline, {
-          yPercent: -4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        });
-      }
 
       return () => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -272,7 +299,7 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
       ref={sectionRef}
       aria-labelledby="hero-title"
     >
-      <div className="scroll-animation__stage" id="work" ref={stageRef}>
+      <div className="scroll-animation__stage" ref={stageRef}>
         <img
           className="scroll-animation__poster"
           src={`${import.meta.env.BASE_URL}assets/frames/ezgif-frame-001.jpg`}

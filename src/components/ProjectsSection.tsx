@@ -23,7 +23,7 @@ function ProjectsSection() {
       ref={sectionRef}
       aria-labelledby="projects-title"
     >
-      <div className="projects__inner">
+      <div className="projects__inner" id="work">
         <header className="projects__header" data-reveal>
           <div>
             <p className="eyebrow projects__eyebrow">

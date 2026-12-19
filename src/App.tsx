@@ -5,6 +5,7 @@ import ProjectsSection from "./components/ProjectsSection";
 import SkillsSection from "./components/SkillsSection";
 import SiteHeader from "./components/SiteHeader";
 import ScrollAnimation from "./components/ScrollAnimation";
+import ContactSection from "./components/ContactSection";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
+        <ContactSection />
       </main>
     </>
   );

@@ -15,12 +15,23 @@ function PortfolioHero() {
       <div className="hero__body">
         <div className="hero__headline-block">
           <p className="eyebrow hero__eyebrow">Design-minded. Developer by practice.</p>
-          <h1 className="hero__title" id="hero-title">
-            Designing and
-            <br />
-            building digital
-            <br />
-            <em>experiences.</em>
+          <h1
+            className="hero__title"
+            id="hero-title"
+            aria-label="everything you see is just pure larp i don't know any of these shi"
+          >
+            <span className="hero__title-line" aria-hidden="true">
+              everything you see
+            </span>
+            <span className="hero__title-line" aria-hidden="true">
+              is just <em>pure larp</em>
+            </span>
+            <span className="hero__title-line" aria-hidden="true">
+              i don't know any
+            </span>
+            <span className="hero__title-line" aria-hidden="true">
+              of these shi
+            </span>
           </h1>
         </div>
 
