@@ -214,8 +214,9 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
     motionAnimations.add("(prefers-reduced-motion: no-preference)", () => {
       const progress = { frame: 0 };
       const entranceTargets = document.querySelectorAll<HTMLElement>(
-        ".site-header__brand, .site-header__nav, .site-header__cta, .hero__topline, .hero__profile, .hero__bottomline"
+        ".site-header__brand, .site-header__nav, .site-header__cta, .hero__topline, .hero__profile"
       );
+      const bottomline = section.querySelector<HTMLElement>(".hero__bottomline");
       const titleLines = section.querySelectorAll<HTMLElement>(
         ".hero__title-line"
       );
@@ -259,6 +260,21 @@ function ScrollAnimation({ children }: ScrollAnimationProps) {
           stagger: 0.08,
         }
       );
+      if (bottomline) {
+        gsap.fromTo(
+          bottomline,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            delay: 0.12,
+            duration: 0.72,
+            ease: "power3.out",
+            immediateRender: false,
+            onInterrupt: () => gsap.set(bottomline, { clearProps: "opacity,transform" }),
+          }
+        );
+      }
       gsap.fromTo(
         titleLines,
         { opacity: 0, y: 22 },

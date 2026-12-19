@@ -1,20 +1,16 @@
 import { useRef } from "react";
-import ProjectCard, { type Project } from "./ProjectCard";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
-const projects: Project[] = [
-  {
-    id: "bcc-school-management-system",
-    title: "BCC School Management System",
-    description:
-      "A school management system designed for Binalatongan Community College, with features for managing school-related information and administrative workflows.",
-    technologies: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL"],
-  },
+const principles = [
+  { title: "DESIGN", description: "Thoughtful interfaces" },
+  { title: "DEVELOPMENT", description: "Building with purpose" },
+  { title: "LEARNING", description: "Always improving" },
+  { title: "MINDSET", description: "Curiosity first" },
 ];
 
 function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  useScrollReveal(sectionRef, 0.08);
+  useScrollReveal(sectionRef, 0.06);
 
   return (
     <section
@@ -24,33 +20,35 @@ function ProjectsSection() {
       aria-labelledby="projects-title"
     >
       <div className="projects__inner" id="work">
-        <header className="projects__header" data-reveal>
-          <div>
-            <p className="eyebrow projects__eyebrow">
-              <span className="projects__marker" aria-hidden="true" />
-              Selected projects
-            </p>
-            <h2 className="projects__title" id="projects-title">
-              Built for
-              <br />
-              <em>real workflows.</em>
-            </h2>
-          </div>
-          <p className="projects__intro">
-            A closer look at a system designed to support the information and
-            administrative workflows of a college community.
-          </p>
-        </header>
+        <p className="eyebrow projects__eyebrow" data-reveal>
+          A LITTLE ABOUT HOW I BUILD
+        </p>
 
-        <div className="projects__list">
-          {projects.map((project, index) => (
-            <ProjectCard
-              index={index}
-              key={project.id}
-              project={project}
-            />
-          ))}
+        <div className="projects__intro">
+          <h2 className="projects__title" id="projects-title" data-reveal>
+            I BUILD DIGITAL EXPERIENCES
+            <br className="projects__desktop-break" /> THAT SOLVE{" "}
+            <em>REAL PROBLEMS.</em>
+          </h2>
+          <p className="projects__description" data-reveal>
+            I'm a BSIT student exploring the intersection of design, technology,
+            and problem-solving. I enjoy turning ideas into functional,
+            thoughtful, and user-friendly digital experiences.
+          </p>
         </div>
+
+        <ul className="projects__principles" aria-label="How I build">
+          {principles.map((principle) => (
+            <li
+              className="projects__principle"
+              data-reveal
+              key={principle.title}
+            >
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
